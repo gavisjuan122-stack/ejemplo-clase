@@ -1,0 +1,22 @@
+const estudiantes = [
+  {nombre: "Ana", edad: 16, desertor: false},
+  {nombre: "Luis", edad: 17, desertor: true},
+  {nombre: "Marta", edad: 16, desertor: false},
+];
+
+const desertores = estudiantes.filter(estudiante => estudiante.desertor);
+console.log(`Número de desertores: ${desertores.length}`);
+const datos = {
+  labels: ['Desertores', 'No desertores'],
+  datasets: [{
+    data: [desertores.length, estudiantes.length - desertores.length],
+    backgroundColor: ['#FF6384', '#36A2EB'],
+  }]
+};
+
+const config = {
+  type: 'pie',
+  data: datos,
+};
+
+const myChart = new Chart(document.getElementById('miGrafico'), config);
