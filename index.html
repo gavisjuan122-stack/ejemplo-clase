@@ -1,517 +1,659 @@
-
 <!DOCTYPE html>
+<!--
+  Prevención de la deserción escolar y promoción de la permanencia educativa
+  Documento autónomo listo para GitHub Pages.
+  Publicación: sube este archivo como index.html en la raíz del repositorio
+  y activa Settings → Pages → Deploy from a branch → main → / (root).
+-->
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Curso | Deserción Estudiantil</title>
-
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Prevención de la deserción escolar y promoción de la permanencia educativa</title>
+<meta name="description" content="Diseño instruccional para el montaje de curso virtual. Curso corto de 48 horas, dos temas, rúbricas y banco de preguntas tipo ICFES." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
 <style>
-* {
+  :root {
+    --paper: #f8fafc;
+    --ink: #172554;
+    --blue: #2563eb;
+    --yellow: #facc15;
+    --mesh: #e2e8f0;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
-    scroll-behavior: smooth;
-}
-
-body {
-    background: #f4f7fb;
-    color: #263445;
-    line-height: 1.6;
-}
-
-header {
-    background: #102c4e;
-    color: white;
-    padding: 18px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-.logo {
-    font-size: 22px;
-    font-weight: bold;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 20px;
-    font-size: 14px;
-}
-
-nav a:hover {
-    color: #42d6c5;
-}
-
-.hero {
-    min-height: 500px;
-    background: linear-gradient(120deg,
-    rgba(12,38,69,.95),
-    rgba(17,103,125,.88)),
-    url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1');
-    background-size: cover;
-    background-position: center;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--blue); color: #fff; }
+  h1, h2, h3, h4 {
+    font-family: "Inter Tight", "Public Sans", sans-serif;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin: 0;
+  }
+  a { color: var(--blue); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .label {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  .label.accent {
+    color: var(--blue);
     display: flex;
     align-items: center;
-    padding: 70px 10%;
-    color: white;
-}
-
-.hero-content {
-    max-width: 750px;
-}
-
-.hero h1 {
-    font-size: 45px;
-    line-height: 1.2;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    font-size: 18px;
-    margin-bottom: 25px;
-}
-
-.btn {
-    display: inline-block;
-    background: #42d6c5;
-    color: #102c4e;
-    padding: 13px 25px;
-    border-radius: 7px;
+    gap: 8px;
+  }
+  .label.accent::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--yellow);
+    display: block;
+    flex-shrink: 0;
+  }
+  header.bar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(248, 249, 250, 0.92);
+    border-bottom: 1px solid var(--mesh);
+    backdrop-filter: blur(8px);
+  }
+  header.bar .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; height: 60px;
+  }
+  header.bar .code {
+    font-family: "JetBrains Mono", monospace; font-size: 11px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink);
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  header.bar .code::before {
+    content: ""; width: 9px; height: 9px; background: var(--blue); display: block;
+  }
+  header.bar nav { display: flex; gap: 22px; flex-wrap: wrap; }
+  header.bar nav a {
+    font-family: "JetBrains Mono", monospace; font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+  }
+  header.bar nav a:hover { color: var(--blue); }
+  .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--mesh); }
+  .hero h1 {
+    font-size: clamp(2.1rem, 5.2vw, 4.1rem);
+    font-weight: 600; letter-spacing: -0.035em; max-width: 22ch;
+    margin-bottom: 28px;
+  }
+  .hero .lead { max-width: 62ch; color: #4b5563; font-size: 16px; }
+  .facts {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-left: 1px solid var(--mesh); border-top: 1px solid var(--mesh);
+    margin-top: 40px;
+  }
+  .facts div {
+    border-right: 1px solid var(--mesh); border-bottom: 1px solid var(--mesh);
+    padding: 18px 20px; background: #fff;
+  }
+  .facts strong {
+    display: block; font-family: "Inter Tight", sans-serif; font-size: 18px;
+    font-weight: 500; margin-top: 6px;
+  }
+  .authors { margin-top: 28px; font-size: 13px; color: var(--muted); }
+  section.block { padding: 64px 0; border-bottom: 1px solid var(--mesh); }
+  section.block h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.6rem); font-weight: 600; margin-bottom: 12px;
+  }
+  section.block > .wrap > .lead { color: var(--muted); max-width: 62ch; margin-top: 0; }
+  section.block h3 {
+    font-size: 1.25rem; font-weight: 500; margin: 48px 0 16px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--mesh);
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  section.block h3 span {
+    font-family: "JetBrains Mono", monospace; font-size: 11px;
+    color: var(--blue); letter-spacing: 0.1em;
+  }
+  .prose { max-width: 68ch; color: #374151; }
+  .prose p { margin: 0 0 16px; }
+  .box { border: 1px solid var(--mesh); background: #fff; padding: 24px; margin: 20px 0; }
+  .box p:last-child { margin-bottom: 0; }
+  .quote { border-left: 2px solid var(--blue); background: #fff; padding: 24px; margin: 24px 0; }
+  .quote .question {
+    font-family: "Inter Tight", sans-serif; font-size: 18px; line-height: 1.35;
+    margin: 0;
+  }
+  .case { font-family: "Inter Tight", sans-serif; font-size: 17px; line-height: 1.55; margin: 0; }
+  .small { font-size: 13px; color: var(--muted); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--mesh); background: #fff; margin: 18px 0; }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; text-align: left; font-size: 13px; }
+  thead th {
+    font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted); font-weight: 500;
+    background: #f1f5f9; padding: 12px 14px; border-bottom: 1px solid var(--mesh);
+    vertical-align: bottom;
+  }
+  tbody td, tbody th {
+    padding: 14px; border-bottom: 1px solid var(--mesh);
+    vertical-align: top; line-height: 1.6; color: #374151; font-weight: 400;
+  }
+  tbody th.crit {
+    font-family: "Inter Tight", sans-serif; font-weight: 500; color: var(--ink);
+    width: 170px; text-align: left;
+  }
+  tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+  .fuente {
+    font-family: "JetBrains Mono", monospace; font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-top: 6px;
+  }
+  ol { max-width: 68ch; padding-left: 20px; }
+  ol li { margin-bottom: 10px; color: #374151; }
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-left: 1px solid var(--mesh); border-top: 1px solid var(--mesh);
+    margin: 24px 0;
+  }
+  .grid .cell {
+    border-right: 1px solid var(--mesh); border-bottom: 1px solid var(--mesh);
+    padding: 18px; background: #fff;
+  }
+  .grid .num { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--blue); }
+  .grid h4 { font-size: 14px; font-weight: 500; margin: 10px 0 6px; }
+  .grid p { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.6; }
+  .btn {
+    display: inline-block; border: 1px solid var(--ink); padding: 12px 18px;
+    font-family: "JetBrains Mono", monospace; font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink);
     text-decoration: none;
-    font-weight: bold;
-}
-
-.btn:hover {
-    background: white;
-}
-
-section {
-    padding: 65px 10%;
-}
-
-.section-title {
-    text-align: center;
-    color: #102c4e;
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #65758a;
-    margin-bottom: 35px;
-}
-
-.about {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-    align-items: center;
-}
-
-.about img {
-    width: 100%;
-    border-radius: 15px;
-}
-
-.about h2 {
-    color: #126c80;
-    margin-bottom: 15px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-    gap: 22px;
-}
-
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0,0,0,.06);
-    transition: .3s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-}
-
-.card h3 {
-    color: #126c80;
-    margin-bottom: 12px;
-}
-
-.icon {
-    font-size: 35px;
-    margin-bottom: 12px;
-}
-
-.modules {
-    background: #eaf1f7;
-}
-
-.module {
-    background: white;
-    padding: 20px;
-    margin-bottom: 15px;
-    border-left: 5px solid #42bdb0;
-    border-radius: 7px;
-}
-
-.module h3 {
-    color: #102c4e;
-}
-
-.info {
-    background: #102c4e;
-    color: white;
-    text-align: center;
-}
-
-.info h2 {
-    font-size: 30px;
-    margin-bottom: 20px;
-}
-
-.info-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
-    gap: 20px;
-    margin-top: 30px;
-}
-
-.info-item {
-    padding: 20px;
-    background: rgba(255,255,255,.1);
-    border-radius: 10px;
-}
-
-.info-item strong {
-    font-size: 27px;
-    color: #42d6c5;
-}
-
-.activity {
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    margin-top: 25px;
-}
-
-.activity button {
-    background: #126c80;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 15px;
-}
-
-.activity button:hover {
-    background: #102c4e;
-}
-
-#respuesta {
-    margin-top: 15px;
-    font-weight: bold;
-}
-
-.contact {
-    background: #eaf1f7;
-    text-align: center;
-}
-
-footer {
-    background: #0b2039;
-    color: white;
-    text-align: center;
-    padding: 25px;
-}
-
-@media(max-width:768px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav a {
-        margin: 7px;
-        display: inline-block;
-    }
-
-    .hero h1 {
-        font-size: 32px;
-    }
-
-    .about {
-        grid-template-columns: 1fr;
-    }
-
-    section {
-        padding: 45px 6%;
-    }
-}
+  }
+  .btn:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .q { border: 1px solid var(--mesh); background: #fff; margin-bottom: 12px; }
+  .q summary {
+    display: flex; gap: 14px; align-items: baseline; padding: 16px 18px;
+    cursor: pointer; font-family: "Inter Tight", sans-serif; font-size: 15px;
+    font-weight: 500; list-style: none;
+  }
+  .q summary::-webkit-details-marker { display: none; }
+  .q summary .num {
+    font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--blue);
+    flex-shrink: 0;
+  }
+  .q-body { border-top: 1px solid var(--mesh); padding: 6px 18px 18px; }
+  .opt {
+    margin: 0; padding: 10px 0; border-bottom: 1px solid #f1f3f5;
+    font-size: 13.5px; color: #4b5563;
+  }
+  .opt.right {
+    color: var(--ink);
+    font-weight: 500;
+    background: #fef9db;
+    box-shadow: inset 3px 0 0 var(--yellow);
+    padding-left: 12px;
+  }
+  .answer { font-size: 13px; color: #374151; margin: 14px 0 0; }
+  footer.doc { padding: 48px 0 64px; }
+  footer.doc .cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; }
+  footer.doc p { font-size: 12.5px; color: var(--muted); }
+  .meta {
+    margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--mesh);
+    font-family: "JetBrains Mono", monospace; font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  @media (max-width: 760px) {
+    .facts { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: 1fr; }
+    header.bar nav { display: none; }
+    footer.doc .cols { grid-template-columns: 1fr; }
+  }
+  @media print {
+    header.bar, .btn { display: none; }
+    section.block { break-inside: avoid; }
+  }
 </style>
 </head>
-
 <body>
 
-<header>
-    <div class="logo">🎓 EDUCA+</div>
+<header class="bar">
+  <div class="wrap">
+    <a class="code" href="#top">2DISEOINSTRUCCIONAL</a>
     <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#curso">Curso</a>
-        <a href="#objetivos">Objetivos</a>
-        <a href="#modulos">Módulos</a>
-        <a href="#actividades">Actividades</a>
+      <a href="#presentacion">Presentación</a>
+      <a href="#tema-1">Tema 01</a>
+      <a href="#tema-2">Tema 02</a>
+      <a href="#evaluacion">Evaluación</a>
     </nav>
+  </div>
 </header>
 
-<!-- PORTADA -->
-<section class="hero" id="inicio">
-    <div class="hero-content">
-        <h1>La Deserción Estudiantil: Comprender para Transformar</h1>
-        <p>
-            Un espacio de formación para identificar las causas,
-            comprender las consecuencias y construir estrategias
-            que permitan prevenir el abandono escolar y universitario.
-        </p>
-        <a href="#curso" class="btn">Conocer el curso</a>
+<div id="top" class="hero">
+  <div class="wrap">
+    <p class="label accent">Diseño instruccional para el montaje de curso virtual</p>
+    <h1>Prevención de la deserción escolar y promoción de la permanencia educativa</h1>
+    <p class="lead">Documento completo de diseño instruccional: presentación del curso, los dos temas con sus foros, actividades y rúbricas, y el banco de 20 preguntas tipo ICFES.</p>
+    <div class="facts">
+      <div><span class="label">Duración</span><strong>48 horas</strong></div>
+      <div><span class="label">Estructura</span><strong>2 temas · 24 h c/u</strong></div>
+      <div><span class="label">Modalidad</span><strong>Virtual</strong></div>
+      <div><span class="label">Aprobación</span><strong>70 / 100</strong></div>
     </div>
+    <p class="authors">Alejandro Calderón Muñoz · Diego Cárdenas · Juan Diego Ortega · Neider Ortega · Juan Esteban Velasco</p>
+  </div>
+</div>
+
+<section id="presentacion" class="block">
+  <div class="wrap">
+    <p class="label">Presentación general del curso</p>
+    <h2>Un fenómeno multidimensional, no una decisión aislada</h2>
+    <div class="prose"><p>El curso corto «Prevención de la deserción escolar y promoción de la permanencia educativa» busca fortalecer las capacidades de docentes, directivos y agentes educativos para comprender el abandono escolar como un fenómeno multidimensional y diseñar respuestas pedagógicas e institucionales que favorezcan la continuidad de las trayectorias educativas. La deserción no debe interpretarse como una decisión aislada o una responsabilidad exclusiva del estudiante: se relaciona con condiciones individuales, familiares, escolares y contextuales que interactúan entre sí.</p>
+<p>El curso tiene una duración total de 48 horas, distribuidas en dos temas de 24 horas cada uno, en modalidad virtual, con actividades autónomas y espacios de interacción en plataforma.</p></div>
+
+    <div class="quote">
+      <p class="label accent">Competencia de aprendizaje</p>
+      <p>Identificar factores de riesgo asociados a la deserción escolar, reconocer señales de alerta temprana y diseñar una ruta institucional de acompañamiento que incluya acciones concretas para atender situaciones como inasistencia reiterada, bajo rendimiento académico, dificultades de transporte, responsabilidades familiares y problemas de convivencia. Estas acciones estarán orientadas a favorecer la permanencia de los estudiantes en el sistema educativo, desde un enfoque de corresponsabilidad, inclusión y garantía del derecho a la educación.</p>
+    </div>
+
+    <h3><span>·</span> Metodología</h3>
+    <p>El curso se desarrolla mediante el aprendizaje basado en problemas (ABP), complementado con preguntas orientadoras, análisis de casos y actividades prácticas. Este enfoque permite que los participantes relacionen los contenidos del curso con situaciones concretas del contexto educativo y construyan alternativas de solución.</p>
+
+    <h3><span>·</span> Abordaje temático</h3>
+    <ol><li>Tema 1. Comprender la deserción escolar.</li><li>Tema 2. Estrategias de prevención y permanencia educativa.</li></ol>
+
+    <h3><span>·</span> Distribución horaria por tema</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Componente</th><th>Horas</th></tr></thead>
+      <tbody>
+      <tr><td>Presentación y video</td><td>2 h</td></tr>
+      <tr><td>Lectura y análisis bibliográfico</td><td>12 h</td></tr>
+      <tr><td>Participación en el foro</td><td>3 h</td></tr>
+      <tr><td>Actividad pedagógica</td><td>5 h</td></tr>
+      <tr><td>Síntesis y retroalimentación</td><td>2 h</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Cada tema contempla 24 horas: 2 horas para presentación y video; 12 horas para lectura y análisis bibliográfico; 3 horas para participación en el foro; 5 horas para una actividad pedagógica; y 2 horas para síntesis y retroalimentación.</p>
+
+    <h3><span>·</span> Evaluación</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Componente</th><th>Peso</th></tr></thead>
+      <tbody>
+      <tr><td>Foro del Tema 1</td><td>10 %</td></tr>
+      <tr><td>Actividad del Tema 1</td><td>20 %</td></tr>
+      <tr><td>Foro del Tema 2</td><td>10 %</td></tr>
+      <tr><td>Actividad del Tema 2</td><td>20 %</td></tr>
+      <tr><td>Evaluación integradora final</td><td>40 %</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">La evaluación es continua. La aprobación requiere una calificación mínima de 70/100.</p>
+  </div>
 </section>
 
-<!-- PRESENTACIÓN -->
-<section id="curso">
-    <h2 class="section-title">Presentación del curso</h2>
-    <p class="subtitle">La educación transforma vidas y merece oportunidades para todos.</p>
 
-    <div class="about">
-        <div>
-            <h2>¿Por qué estudiar la deserción estudiantil?</h2>
-            <p>
-                La deserción estudiantil es una problemática educativa y
-                social que ocurre cuando un estudiante abandona sus estudios
-                antes de culminar el proceso formativo.
-            </p>
-            <br>
-            <p>
-                Este curso busca generar conciencia sobre los factores
-                económicos, familiares, académicos, sociales y personales
-                que influyen en el abandono escolar.
-            </p>
-            <br>
-            <p>
-                A través de diferentes contenidos y actividades se
-                promoverá la reflexión y la creación de estrategias
-                para fortalecer la permanencia estudiantil.
-            </p>
-        </div>
+<section id="tema-1" class="block">
+  <p class="label accent">Tema 01 · 24 horas</p>
+  <h2>Comprender la deserción escolar</h2>
+  <p class="lead">Factores individuales, familiares, escolares y contextuales, y señales de alerta temprana.</p>
 
-        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644"
-        alt="Estudiantes trabajando en equipo">
-    </div>
+  <h3><span>01</span> Presentación</h3>
+  <div class="prose"><p>La deserción escolar es el abandono del proceso educativo antes de culminar el nivel o ciclo correspondiente. Es un fenómeno complejo y multidimensional: sus factores pueden ser individuales (motivación, salud, desempeño y expectativas), familiares (ingresos, responsabilidades de cuidado y acompañamiento), escolares (clima de aula, prácticas pedagógicas, convivencia, pertinencia curricular) y contextuales (distancia, transporte, violencia, ruralidad y disponibilidad de servicios). Estas dimensiones se relacionan y no deben analizarse de forma separada (MEN, 2022).</p>
+<p>Desde una perspectiva educativa y de derechos, reconocer la deserción exige pasar de explicaciones centradas en supuestas fallas personales a una lectura de las barreras que dificultan el acceso, el aprendizaje y la permanencia. La inasistencia frecuente, el rezago, la repitencia, la pérdida de interés y la baja participación pueden funcionar como señales de alerta, aunque ninguna de ellas demuestra por sí sola que un estudiante abandonará sus estudios. La importancia formativa de este tema radica en aprender a observar, escuchar y analizar el contexto para actuar oportunamente, sin etiquetar ni culpabilizar.</p>
+<p>El MEN (2022) recomienda considerar conjuntamente los factores asociados y fortalecer las estrategias de acogida, bienestar y permanencia. Por ello, el docente necesita comprender las causas posibles, contrastar información con el estudiante y su familia, y activar apoyos institucionales cuando sea necesario.</p></div>
+
+  <h3><span>02</span> Video explicativo</h3>
+  <div class="box">
+    <p>En el video encontrarás una explicación breve de qué significa la deserción escolar, por qué es un fenómeno multidimensional y cómo se manifiestan sus factores individuales, familiares, escolares y contextuales. También se presentarán señales que pueden alertar sobre una trayectoria educativa en riesgo. Verlo es importante porque ofrece un marco común para interpretar las lecturas y preparar el análisis de caso.</p>
+    <p class="small">Guion sugerido para producir el video: definición y diferencia entre inasistencia ocasional y desvinculación; explicación de los cuatro grupos de factores; ejemplo de un caso en contexto urbano.</p>
+    <p><a class="btn" href="https://youtu.be/qbzpd13amG4" target="_blank" rel="noopener">Ver video del tema</a></p>
+  </div>
+
+  <h3><span>03</span> Material bibliográfico</h3>
+  
+  <div class="table-wrap"><table>
+<thead><tr><th>Texto</th><th>Descripción</th><th>Enlace</th></tr></thead>
+<tbody>
+<tr><td><strong>Deserción escolar en Colombia: análisis, determinantes y política de acogida, bienestar y permanencia</strong><div class="fuente">MEN</div></td><td>Texto base. Analiza factores individuales, familiares, escolares y contextuales asociados a la deserción en Colombia y presenta líneas de acción para favorecer la permanencia.</td><td><a href="https://www.mineducacion.gov.co/1780/articles-363488_recurso_34.pdf" target="_blank" rel="noopener">Abrir</a></td></tr>
+<tr><td><strong>Los sistemas de alerta temprana para prevenir el abandono escolar en América Latina y el Caribe</strong><div class="fuente">UNESCO</div></td><td>Explica el sentido de los sistemas de alerta temprana y su relación con la identificación de riesgos y la respuesta educativa oportuna; presenta cómo pueden orientar apoyos educativos, psicosociales y de protección.</td><td><a href="https://unesdoc.unesco.org/ark:/48223/pf0000380354" target="_blank" rel="noopener">Abrir</a></td></tr>
+</tbody></table></div>
+
+  <h3><span>04</span> Foro de reflexión</h3>
+  <div class="prose"><p>Después de revisar el video y los materiales de lectura, participa en este espacio de reflexión compartiendo tus ideas y conocimientos sobre los factores que pueden influir en la deserción escolar.</p>
+<p>Publica una intervención argumentada de entre 150 y 200 palabras. Posteriormente, lee la participación de uno de tus compañeros y escribe un comentario respetuoso que complemente su análisis, aporte una nueva perspectiva o plantee una pregunta que permita profundizar en el tema. Recuerda mantener una actitud de respeto y evitar compartir nombres o datos personales que permitan identificar a estudiantes reales.</p></div>
+  <div class="quote">
+    <p class="label accent">Pregunta orientadora</p>
+    <p class="question">¿Cuáles son los factores individuales, familiares, escolares y contextuales que pueden estar influyendo en la deserción escolar de tu comunidad educativa, y qué información necesitarías para comprenderlos sin responsabilizar únicamente al estudiante?</p>
+  </div>
+  <p class="label">Rúbrica de evaluación del foro</p>
+<div class="table-wrap"><table class="rubric"><thead><tr><th>Criterio</th><th>4 – Superior</th><th>3 – Alto</th><th>2 – Básico</th><th>1 – Inicial</th></tr></thead><tbody>
+<tr><th class="crit">Argumentación de las ideas</th><td>Expone ideas claras, coherentes y bien argumentadas sobre la deserción escolar.</td><td>Presenta ideas claras y argumentos pertinentes, aunque con poca profundidad.</td><td>Expone ideas generales con argumentos poco desarrollados.</td><td>Presenta ideas desordenadas o sin argumentos.</td></tr>
+<tr><th class="crit">Comprensión del tema</th><td>Identifica y relaciona adecuadamente los factores individuales, familiares, escolares y contextuales.</td><td>Reconoce la mayoría de los factores, aunque presenta algunas imprecisiones.</td><td>Identifica algunos factores, pero tiene dificultades para relacionarlos.</td><td>Demuestra poca comprensión de los factores asociados a la deserción escolar.</td></tr>
+<tr><th class="crit">Interacción con los compañeros</th><td>Realiza comentarios respetuosos que complementan y enriquecen las intervenciones de sus compañeros.</td><td>Comenta de manera respetuosa y aporta alguna idea complementaria.</td><td>Realiza comentarios breves con poca relación con las intervenciones.</td><td>No realiza comentarios o sus intervenciones no son respetuosas.</td></tr>
+<tr><th class="crit">Reflexión crítica y respeto</th><td>Reflexiona sobre las causas de la deserción sin culpabilizar al estudiante y respeta la privacidad de los casos.</td><td>Reflexiona sobre el tema y mantiene una postura respetuosa.</td><td>Presenta una reflexión limitada o poco contextualizada.</td><td>Emite juicios sin fundamento o expone información personal.</td></tr>
+</tbody></table></div>
+
+  <h3><span>05</span> Actividad pedagógica</h3>
+  <p class="label accent">Mapa de factores y análisis de un caso educativo</p>
+  
+  <p>Elabora una infografía o mapa conceptual en Canva que organice la información del caso sin diagnosticar ni atribuir causas sin evidencia.</p>
+  <div class="box"><p class="label">Caso ficticio</p><p class="case">«Una estudiante de grado octavo ha faltado varios días durante el último mes. Sus calificaciones han disminuido, participa poco y comenta que en ocasiones debe cuidar a un familiar. Vive en una zona donde el transporte es irregular. Algunos compañeros afirman que ya no quiere estudiar.»</p></div>
+  <ol><li>Clasifica los factores del caso en individuales, familiares, escolares y contextuales.</li><li>Diferencia hechos conocidos de suposiciones.</li><li>Propón tres preguntas respetuosas para conversar con la estudiante y su familia.</li><li>Señala dos apoyos institucionales que sería pertinente explorar.</li></ol>
+  
+  
+  <div class="box"><p class="label">Producto y entrega</p><p>Una infografía de una página en formato PDF o imagen, acompañada de un texto de 100 palabras que explique las decisiones tomadas. Herramienta sugerida: Canva.</p></div>
+  <p class="label">Rúbrica de evaluación entre pares (cada criterio se califica de 1 a 4; total 16 puntos).</p>
+<div class="table-wrap"><table class="rubric"><thead><tr><th>Criterio</th><th>4 – Alto</th><th>3 – Básico alto</th><th>2 – En proceso</th><th>1 – Inicial</th></tr></thead><tbody>
+<tr><th class="crit">Clasificación de factores</th><td>Distingue correctamente los cuatro grupos y explica su relación.</td><td>Identifica los cuatro grupos con pocas imprecisiones.</td><td>Identifica algunos factores, con confusiones.</td><td>No clasifica o confunde los factores.</td></tr>
+<tr><th class="crit">Hechos y suposiciones</th><td>Separa claramente evidencias de interpretaciones.</td><td>Diferencia la mayoría de los hechos y supuestos.</td><td>Presenta varias inferencias como hechos.</td><td>Culpa o etiqueta sin evidencia.</td></tr>
+<tr><th class="crit">Preguntas de diálogo</th><td>Propone preguntas respetuosas, abiertas y no estigmatizantes.</td><td>Las preguntas son pertinentes, aunque poco profundas.</td><td>Algunas preguntas inducen respuestas o juzgan.</td><td>No propone preguntas pertinentes.</td></tr>
+<tr><th class="crit">Apoyos y presentación</th><td>Propone apoyos viables y comunica con claridad y orden.</td><td>Los apoyos son pertinentes y la pieza es comprensible.</td><td>Los apoyos son generales o la pieza poco clara.</td><td>No propone apoyos o el producto es confuso.</td></tr>
+</tbody></table></div>
+  
+
+  <h3><span>06</span> Síntesis y retroalimentación</h3><p>Elabora una conclusión de 5 a 7 líneas: ¿qué cambió en tu manera de comprender la deserción escolar?, ¿qué señal requiere atención en tu contexto? y ¿qué información evitarías asumir sin consultar al estudiante? Revisa la retroalimentación recibida y ajusta tu producto.</p>
 </section>
 
-<!-- OBJETIVOS -->
-<section id="objetivos">
-    <h2 class="section-title">Objetivos del curso</h2>
-    <p class="subtitle">Conocimientos y competencias para prevenir la deserción.</p>
 
-    <div class="cards">
-        <div class="card">
-            <div class="icon">🎯</div>
-            <h3>Objetivo general</h3>
-            <p>
-                Comprender el fenómeno de la deserción estudiantil
-                e identificar alternativas que contribuyan a
-                fortalecer la permanencia educativa.
-            </p>
-        </div>
+<section id="tema-2" class="block">
+  <p class="label accent">Tema 02 · 24 horas</p>
+  <h2>Estrategias de prevención y permanencia educativa</h2>
+  <p class="lead">Alerta temprana, seguimiento de trayectorias, acompañamiento y articulación territorial.</p>
 
-        <div class="card">
-            <div class="icon">📚</div>
-            <h3>Identificar causas</h3>
-            <p>
-                Reconocer los factores económicos, familiares,
-                institucionales y académicos que provocan el
-                abandono escolar.
-            </p>
-        </div>
+  <h3><span>01</span> Presentación</h3>
+  <div class="prose"><p>La prevención de la deserción escolar requiere acciones oportunas, coordinadas y contextualizadas. No basta con registrar la ausencia cuando ya se ha producido el abandono; es necesario observar las trayectorias educativas, reconocer señales tempranas y establecer respuestas que eliminen o reduzcan las barreras que afectan la permanencia. Entre las señales que pueden orientar el seguimiento se encuentran la inasistencia reiterada, el bajo rendimiento, el rezago, la repitencia, la desmotivación y la desconexión con la vida escolar (UNICEF, s. f.; UNESCO, 2022).</p>
+<p>Una estrategia preventiva debe comenzar por escuchar al estudiante y comprender su situación, contrastar la información disponible y acordar acciones con la familia y el equipo institucional. Según las necesidades, las respuestas pueden incluir flexibilización y acompañamiento pedagógico, nivelación de aprendizajes, orientación escolar, acciones de convivencia, apoyos de alimentación o transporte, búsqueda activa y articulación con entidades competentes. La Ley 2420 de 2024 contempla acciones de prevención como la búsqueda activa y matrícula durante el año escolar, la eliminación de barreras económicas y la articulación de estrategias de bienestar y atención psicosocial.</p>
+<p>El uso de tecnologías puede apoyar el registro de asistencia, la organización de alertas, el seguimiento de compromisos y la comunicación con las familias; sin embargo, la tecnología no reemplaza el juicio pedagógico ni el diálogo humano. La información debe manejarse con confidencialidad, respeto y finalidad educativa. Este tema es importante porque permite transformar el reconocimiento de factores de riesgo en una ruta concreta de acompañamiento y permanencia.</p></div>
 
-        <div class="card">
-            <div class="icon">🔍</div>
-            <h3>Analizar consecuencias</h3>
-            <p>
-                Reflexionar sobre los efectos personales,
-                familiares, económicos y sociales de la
-                deserción estudiantil.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🤝</div>
-            <h3>Proponer soluciones</h3>
-            <p>
-                Diseñar estrategias de acompañamiento y
-                prevención para promover la permanencia
-                de los estudiantes.
-            </p>
-        </div>
-    </div>
-</section>
-
-<!-- MODULOS -->
-<section class="modules" id="modulos">
-    <h2 class="section-title">Contenido temático</h2>
-    <p class="subtitle">Recorrido de aprendizaje del curso.</p>
-
-    <div class="module">
-        <h3>📘 Módulo 1. Conceptualización de la deserción estudiantil</h3>
-        <p>Definición, características, tipos de deserción y permanencia educativa.</p>
-    </div>
-
-    <div class="module">
-        <h3>📘 Módulo 2. Causas de la deserción estudiantil</h3>
-        <p>Factores económicos, sociales, familiares, personales y académicos.</p>
-    </div>
-
-    <div class="module">
-        <h3>📘 Módulo 3. Consecuencias del abandono educativo</h3>
-        <p>Impacto en el proyecto de vida, oportunidades laborales y desarrollo social.</p>
-    </div>
-
-    <div class="module">
-        <h3>📘 Módulo 4. Estrategias de prevención</h3>
-        <p>Acompañamiento académico, orientación, bienestar estudiantil y apoyo institucional.</p>
-    </div>
-
-    <div class="module">
-        <h3>📘 Módulo 5. Propuestas para fortalecer la permanencia</h3>
-        <p>Diseño de acciones y compromisos para reducir la deserción estudiantil.</p>
-    </div>
-</section>
-
-<!-- INFORMACION -->
-<section class="info">
-    <h2>Información del curso</h2>
-    <p>Una experiencia de aprendizaje orientada a la transformación educativa.</p>
-
-    <div class="info-grid">
-        <div class="info-item">
-            <strong>5</strong>
-            <p>Módulos</p>
-        </div>
-
-        <div class="info-item">
-            <strong>100%</strong>
-            <p>Formativo</p>
-        </div>
-
-        <div class="info-item">
-            <strong>3</strong>
-            <p>Tipos de actividades</p>
-        </div>
-
-        <div class="info-item">
-            <strong>1</strong>
-            <p>Propósito: permanecer y aprender</p>
-        </div>
-    </div>
-</section>
-
-<!-- ACTIVIDADES -->
-<section id="actividades">
-    <h2 class="section-title">Actividad de aprendizaje</h2>
-    <p class="subtitle">Pon a prueba tus conocimientos.</p>
-
-    <div class="activity">
-        <h3>Pregunta de reflexión</h3>
-        <p>
-            ¿Cuál de los siguientes factores puede contribuir
-            a la deserción estudiantil?
-        </p>
-
-        <br>
-
-        <label>
-            <input type="radio" name="respuesta" value="a">
-            A. Dificultades económicas.
-        </label><br>
-
-        <label>
-            <input type="radio" name="respuesta" value="b">
-            B. Falta de acompañamiento académico.
-        </label><br>
-
-        <label>
-            <input type="radio" name="respuesta" value="c">
-            C. Problemas familiares.
-        </label><br>
-
-        <label>
-            <input type="radio" name="respuesta" value="d">
-            D. Todas las anteriores.
-        </label><br>
-
-        <button onclick="verificar()">Enviar respuesta</button>
-
-        <p id="respuesta"></p>
-    </div>
-</section>
-
-<!-- CONTACTO -->
-<section class="contact">
-    <h2 class="section-title">¡La educación es una oportunidad!</h2>
-    <p>
-        Prevenir la deserción estudiantil es una responsabilidad
-        compartida entre estudiantes, familias e instituciones educativas.
-    </p>
-    <br>
-    <a href="#inicio" class="btn">Volver al inicio</a>
-</section>
-
-<footer>
-    <p>© 2026 - Curso sobre Deserción Estudiantil</p>
-    <p>Educación, permanencia y transformación social.</p>
-</footer>
-
-<script>
-function verificar() {
-    const seleccion = document.querySelector(
-        'input[name="respuesta"]:checked'
-    );
-
-    const resultado = document.getElementById("respuesta");
-
-    if (!seleccion) {
-        resultado.textContent = "Por favor, selecciona una respuesta.";
-        resultado.style.color = "orange";
-        return;
-    }
-
-    if (seleccion.value === "d") {
-        resultado.textContent =
-            "¡Excelente! Todas las opciones son factores que pueden contribuir a la deserción estudiantil.";
-        resultado.style.color = "green";
-    } else {
-        resultado.textContent =
-            "Inténtalo nuevamente. Recuerda que existen diferentes factores que influyen en la deserción.";
-        resultado.style.color = "red";
-    }
-}
-     }
+  <h3><span>02</span> Video explicativo</h3>
+  <div class="box">
+    <p>En el video encontrarás una ruta práctica para pasar de la identificación de una señal de alerta a una acción de acompañamiento. Se explicará cómo registrar la situación, conversar con el estudiante, vincular a la familia, coordinar apoyos y hacer seguimiento a los acuerdos. Verlo es importante porque permite visualizar una actuación ordenada y corresponsable, evitando respuestas tardías o exclusivamente sancionatorias.</p>
     
-       if (http://create.kahoot.it/share/prevencion-de-la-desercion-escolar/2ac713cf-c244-4220-8baa-57c5778b71aa) 
-     }
-     
-</script>
+    
+  </div>
+
+  <h3><span>03</span> Material bibliográfico</h3>
+  <p>Lee los textos identificando qué acciones corresponden al docente, cuáles requieren coordinación institucional y cuáles dependen de apoyos territoriales. Durante la lectura, construye una lista de acciones posibles y de evidencias que permitirían saber si están funcionando.</p>
+  <div class="table-wrap"><table>
+<thead><tr><th>Texto</th><th>Descripción</th><th>Enlace</th></tr></thead>
+<tbody>
+<tr><td><strong>Congreso de Colombia. (2024). Ley 2420 de 2024.</strong><div class="fuente">Normativa</div></td><td>Incluye disposiciones relacionadas con prevención de la deserción, búsqueda activa, barreras económicas, bienestar, atención psicosocial y recuperación de competencias básicas.</td><td><a href="https://www1.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=248196" target="_blank" rel="noopener">Abrir</a></td></tr>
+<tr><td><strong>Montes, N., &amp; Luna, F. (2024). Sistemas de alerta temprana: cómo acompañar trayectorias escolares inclusivas. UNESCO-IIPE.</strong><div class="fuente">UNESCO-IIPE</div></td><td>Describe una herramienta que reúne información del estudiante, familia, institución y municipio para apoyar el análisis del riesgo y la toma de decisiones sobre permanencia.</td><td><a href="https://simpade.mineducacion.gov.co/simpade/login/auth" target="_blank" rel="noopener">Abrir</a></td></tr>
+<tr><td><strong>Sistemas de alerta temprana (SAT) basados en los sistemas de información para la gestión educativa (SIGED)</strong><div class="fuente">UNESCO</div></td><td>Explica cómo los sistemas de información para la gestión educativa pueden apoyar la identificación de riesgos de abandono escolar, fortalecer el seguimiento de las trayectorias educativas y orientar la toma de decisiones para prevenir la deserción.</td><td><a href="https://unesdoc.unesco.org/ark:/48223/pf0000380552" target="_blank" rel="noopener">Abrir</a></td></tr>
+</tbody></table></div>
+
+  <h3><span>04</span> Foro de reflexión</h3>
+  <div class="prose"><p>Después de revisar el video explicativo y los materiales de lectura, participa en este espacio de reflexión compartiendo tus ideas sobre la importancia de implementar estrategias de prevención de la deserción escolar y fortalecer la permanencia educativa.</p>
+<p>Publica una intervención argumentada de entre 150 y 200 palabras en la que expongas tus puntos de vista frente a la pregunta orientadora. Posteriormente, lee la participación de uno de tus compañeros y realiza un comentario respetuoso en el que identifiques una acción que consideres viable y propongas una manera de evaluar su efectividad. Recuerda mantener una actitud crítica, constructiva y respetuosa, protegiendo siempre la privacidad de los estudiantes y de las situaciones mencionadas.</p></div>
+  <div class="quote">
+    <p class="label accent">Pregunta orientadora</p>
+    <p class="question">¿Cómo puede una institución educativa organizar una ruta de alerta temprana y acompañamiento que involucre al estudiante, la familia, los docentes y los apoyos institucionales sin convertir el seguimiento en vigilancia o estigmatización?</p>
+  </div>
+  <p class="label">Rúbrica de evaluación del foro</p>
+<div class="table-wrap"><table class="rubric"><thead><tr><th>Criterio</th><th>4 – Superior</th><th>3 – Alto</th><th>2 – Básico</th><th>1 – Inicial</th></tr></thead><tbody>
+<tr><th class="crit">Argumentación de las ideas</th><td>Expone ideas claras, coherentes y bien fundamentadas sobre las estrategias de prevención y permanencia educativa.</td><td>Presenta argumentos pertinentes, aunque con poca profundidad.</td><td>Expone ideas generales con argumentos poco desarrollados.</td><td>Presenta ideas desordenadas o sin argumentos.</td></tr>
+<tr><th class="crit">Comprensión del tema</th><td>Explica cómo organizar una ruta de alerta temprana, identificando las responsabilidades de los diferentes actores educativos.</td><td>Reconoce los principales elementos de la ruta y la participación de los actores.</td><td>Identifica algunos elementos, pero presenta dificultades para relacionarlos.</td><td>Demuestra poca comprensión de las estrategias de prevención y acompañamiento.</td></tr>
+<tr><th class="crit">Interacción con los compañeros</th><td>Realiza comentarios constructivos, identifica acciones viables y propone formas concretas de evaluar su efectividad.</td><td>Comenta respetuosamente e identifica acciones pertinentes para la permanencia educativa.</td><td>Realiza comentarios generales con pocas propuestas de mejora.</td><td>No realiza comentarios o sus intervenciones no aportan al diálogo.</td></tr>
+<tr><th class="crit">Reflexión crítica y enfoque de derechos</th><td>Propone estrategias basadas en la corresponsabilidad, la inclusión, la confidencialidad y el respeto por los estudiantes.</td><td>Mantiene una postura respetuosa y reconoce la importancia del acompañamiento.</td><td>Presenta una reflexión limitada sobre el respeto y la privacidad.</td><td>Emite juicios que pueden generar estigmatización o vulnerar la privacidad.</td></tr>
+</tbody></table></div>
+
+  <h3><span>05</span> Actividad pedagógica</h3>
+  <p class="label accent">Ruta institucional de prevención y permanencia educativa</p>
+  <p>Formular una ruta institucional de actuación que permita identificar oportunamente situaciones de riesgo de deserción escolar y establecer estrategias concretas de acompañamiento para favorecer la permanencia de los estudiantes en el sistema educativo.</p>
+  <p>A partir del caso ficticio trabajado en el Tema 1 o de una situación general del contexto educativo, sin incluir datos personales, diseña una diapositiva o infografía que represente una ruta institucional de prevención y permanencia educativa.</p>
+  
+  
+  <div class="grid"><div class="cell"><span class="num">01</span><h4>Identificación de la señal de alerta</h4><p>Reconocer situaciones como inasistencia reiterada, bajo rendimiento académico, desmotivación o dificultades familiares y económicas.</p></div><div class="cell"><span class="num">02</span><h4>Verificación de la información</h4><p>Revisar los registros de asistencia, desempeño académico y demás información disponible para comprender la situación.</p></div><div class="cell"><span class="num">03</span><h4>Diálogo con el estudiante</h4><p>Establecer un espacio de escucha para conocer sus dificultades y necesidades, evitando juicios o señalamientos.</p></div><div class="cell"><span class="num">04</span><h4>Vinculación de la familia y el equipo de apoyo</h4><p>Promover la participación de familiares, docentes, orientadores y demás actores institucionales pertinentes.</p></div><div class="cell"><span class="num">05</span><h4>Diseño del plan de acompañamiento</h4><p>Establecer acciones concretas, responsables, plazos e indicadores de seguimiento para atender las dificultades identificadas.</p></div><div class="cell"><span class="num">06</span><h4>Seguimiento y ajuste</h4><p>Revisar los avances, valorar la efectividad de las acciones y realizar los ajustes necesarios para favorecer la continuidad educativa.</p></div></div>
+  <p class="small">La propuesta debe incluir al menos tres acciones concretas y viables, indicando quién será responsable de ejecutarlas, en qué plazo se realizarán y cómo se verificará su cumplimiento. Se deben considerar alternativas de atención frente a barreras académicas, familiares, económicas, de transporte o de convivencia, según las características de la situación planteada.</p>
+  <div class="box"><p class="label">Producto y entrega</p><p>Una ruta institucional presentada en una diapositiva o infografía de una página, acompañada de una explicación escrita de aproximadamente 150 palabras en la que se justifique cómo las acciones propuestas contribuyen a la detección temprana, el acompañamiento y la permanencia educativa.</p></div>
+  <p class="label">Rúbrica de evaluación entre pares (cada criterio se califica de 1 a 4; total 16 puntos).</p>
+<div class="table-wrap"><table class="rubric"><thead><tr><th>Criterio</th><th>4 – Alto</th><th>3 – Básico alto</th><th>2 – En proceso</th><th>1 – Inicial</th></tr></thead><tbody>
+<tr><th class="crit">Secuencia de la ruta</th><td>Incluye los seis momentos en orden lógico y conectado.</td><td>Incluye casi todos los momentos.</td><td>Faltan varios momentos o el orden no es claro.</td><td>No presenta una ruta comprensible.</td></tr>
+<tr><th class="crit">Pertinencia de acciones</th><td>Las acciones responden a las barreras identificadas y son viables.</td><td>Las acciones son pertinentes, aunque generales.</td><td>Las acciones responden parcialmente al caso.</td><td>Las acciones no se relacionan con el riesgo.</td></tr>
+<tr><th class="crit">Responsables y tiempos</th><td>Define responsables, plazos e indicadores verificables.</td><td>Define la mayoría de estos elementos.</td><td>Los responsables o tiempos son ambiguos.</td><td>No asigna responsables ni tiempos.</td></tr>
+<tr><th class="crit">Enfoque de derechos y privacidad</th><td>Promueve escucha, corresponsabilidad, inclusión y confidencialidad.</td><td>Mantiene un enfoque respetuoso con omisiones menores.</td><td>Incluye medidas poco claras sobre privacidad o participación.</td><td>Estigmatiza o expone información personal.</td></tr>
+</tbody></table></div>
+  <p class="small"><strong>Orientación para la coevaluación:</strong> El compañero evaluador aplicará la rúbrica, justificará la puntuación y dejará una sugerencia para hacer más viable la ruta.</p>
+
+  
+</section>
+
+<section id="evaluacion" class="block">
+  <div class="wrap">
+    <p class="label">Actividad evaluativa</p>
+    <h2>Evaluación integradora</h2>
+    <div class="quote"><p>La actividad evaluativa se realiza por medio de preguntas tipo ICFES, no como las tradicionales sino a modo de juego, por medio de una página web.</p></div>
+    <h3><span>·</span> Banco de 20 preguntas tipo ICFES</h3>
+    <p class="small">Abre cada pregunta para ver la respuesta correcta y su justificación.</p>
+    <details class="q">
+  <summary><span class="num">01</span><span>La deserción escolar se comprende mejor como:</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> Una decisión individual sin relación con el entorno.</p>
+    <p class="opt right"><b>B.</b> Un fenómeno multidimensional en el que interactúan factores personales, familiares, escolares y contextuales.</p>
+    <p class="opt"><b>C.</b> Un problema que se explica únicamente por el rendimiento académico.</p>
+    <p class="opt"><b>D.</b> Una consecuencia exclusiva de la falta de autoridad familiar.</p>
+    <p class="answer"><b>Respuesta correcta: B.</b> El fenómeno es multidimensional y requiere analizar factores que interactúan.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">02</span><span>¿Cuál de las siguientes situaciones corresponde principalmente a un factor contextual?</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> La baja motivación del estudiante.</p>
+    <p class="opt"><b>B.</b> La falta de acompañamiento en tareas en el hogar.</p>
+    <p class="opt right"><b>C.</b> La ausencia de transporte en una zona rural dispersa.</p>
+    <p class="opt"><b>D.</b> La relación pedagógica con el docente.</p>
+    <p class="answer"><b>Respuesta correcta: C.</b> La disponibilidad de transporte y las condiciones territoriales corresponden al contexto.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">03</span><span>Un estudiante presenta inasistencias frecuentes. ¿Cuál es la actuación inicial más pertinente?</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> Sancionarlo inmediatamente.</p>
+    <p class="opt"><b>B.</b> Suponer que no desea estudiar.</p>
+    <p class="opt right"><b>C.</b> Verificar la información y dialogar respetuosamente para comprender la situación.</p>
+    <p class="opt"><b>D.</b> Retirarlo de las actividades grupales.</p>
+    <p class="answer"><b>Respuesta correcta: C.</b> La inasistencia es una señal que debe verificarse; no demuestra por sí sola la causa.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">04</span><span>¿Cuál opción presenta un factor escolar asociado al riesgo de deserción?</span></summary>
+  <div class="q-body">
+    <p class="opt right"><b>A.</b> Clima escolar desfavorable y prácticas pedagógicas poco pertinentes.</p>
+    <p class="opt"><b>B.</b> Distancia entre vivienda y escuela.</p>
+    <p class="opt"><b>C.</b> Ingresos familiares insuficientes.</p>
+    <p class="opt"><b>D.</b> Responsabilidades de cuidado en el hogar.</p>
+    <p class="answer"><b>Respuesta correcta: A.</b> El clima y las prácticas pedagógicas hacen parte de las condiciones escolares.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">05</span><span>¿Por qué no es adecuado atribuir la deserción únicamente al estudiante?</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> Porque el estudiante nunca participa en las decisiones.</p>
+    <p class="opt right"><b>B.</b> Porque intervienen condiciones familiares, escolares y contextuales además de las individuales.</p>
+    <p class="opt"><b>C.</b> Porque la escuela no tiene ninguna responsabilidad.</p>
+    <p class="opt"><b>D.</b> Porque todas las causas son económicas.</p>
+    <p class="answer"><b>Respuesta correcta: B.</b> La explicación debe considerar la interacción de distintas dimensiones.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">06</span><span>¿Cuál de estas afirmaciones distingue un hecho de una suposición?</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> «No quiere estudiar porque falta mucho».</p>
+    <p class="opt"><b>B.</b> «Es irresponsable porque bajó sus notas».</p>
+    <p class="opt right"><b>C.</b> «El registro muestra cuatro ausencias este mes; aún debemos conocer sus motivos».</p>
+    <p class="opt"><b>D.</b> «La familia no se interesa porque no asistió a la reunión».</p>
+    <p class="answer"><b>Respuesta correcta: C.</b> Se informa una evidencia y se reconoce que la causa aún no se conoce.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">07</span><span>En un análisis de caso, clasificar factores sirve para:</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> Encontrar un único culpable.</p>
+    <p class="opt right"><b>B.</b> Organizar la información y comprender distintas barreras que pueden relacionarse.</p>
+    <p class="opt"><b>C.</b> Decidir automáticamente el retiro del estudiante.</p>
+    <p class="opt"><b>D.</b> Evitar conversar con la familia.</p>
+    <p class="answer"><b>Respuesta correcta: B.</b> La clasificación permite una lectura integral y contextualizada.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">08</span><span>¿Cuál es una señal que puede justificar seguimiento temprano?</span></summary>
+  <div class="q-body">
+    <p class="opt right"><b>A.</b> Una inasistencia reiterada acompañada de desconexión escolar.</p>
+    <p class="opt"><b>B.</b> Una pregunta realizada en clase.</p>
+    <p class="opt"><b>C.</b> Una calificación alta en una asignatura.</p>
+    <p class="opt"><b>D.</b> La participación en una actividad cultural.</p>
+    <p class="answer"><b>Respuesta correcta: A.</b> La inasistencia reiterada y el desenganche pueden alertar sobre dificultades.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">09</span><span>Una pregunta adecuada para conversar con un estudiante en riesgo sería:</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> «¿Por qué eres tan irresponsable?».</p>
+    <p class="opt"><b>B.</b> «¿No te importa tu futuro?».</p>
+    <p class="opt right"><b>C.</b> «¿Qué situaciones te han dificultado asistir o participar en clase?».</p>
+    <p class="opt"><b>D.</b> «¿Quién tiene la culpa de tus ausencias?».</p>
+    <p class="answer"><b>Respuesta correcta: C.</b> Es abierta, respetuosa y permite conocer barreras sin juzgar.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">10</span><span>¿Qué principio debe orientar el manejo de información sobre estudiantes en riesgo?</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> Publicar los casos para que todos estén informados.</p>
+    <p class="opt"><b>B.</b> Compartir los datos personales en redes sociales.</p>
+    <p class="opt right"><b>C.</b> Usar la información con confidencialidad y finalidad educativa.</p>
+    <p class="opt"><b>D.</b> Difundir rumores para obtener testimonios.</p>
+    <p class="answer"><b>Respuesta correcta: C.</b> La información debe proteger la privacidad y usarse para acompañar.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">11</span><span>¿Qué caracteriza a un sistema de alerta temprana?</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> Expulsa a quienes acumulan ausencias.</p>
+    <p class="opt right"><b>B.</b> Identifica señales de riesgo para activar apoyos oportunos.</p>
+    <p class="opt"><b>C.</b> Sustituye el diálogo con estudiantes y familias.</p>
+    <p class="opt"><b>D.</b> Garantiza por sí solo que nadie abandone la escuela.</p>
+    <p class="answer"><b>Respuesta correcta: B.</b> La alerta permite detectar riesgos y orientar respuestas; no reemplaza el acompañamiento.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">12</span><span>Si se identifica una barrera económica que afecta la asistencia, la institución debería:</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> Ignorarla porque no es un asunto educativo.</p>
+    <p class="opt right"><b>B.</b> Buscar apoyos y articular acciones institucionales o territoriales pertinentes.</p>
+    <p class="opt"><b>C.</b> Culpar a la familia.</p>
+    <p class="opt"><b>D.</b> Esperar a que el estudiante abandone.</p>
+    <p class="answer"><b>Respuesta correcta: B.</b> La prevención incluye gestionar apoyos y reducir barreras de acceso y permanencia.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">13</span><span>¿Cuál secuencia representa una ruta de acompañamiento pertinente?</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> Sancionar, publicar el caso y cerrar el seguimiento.</p>
+    <p class="opt right"><b>B.</b> Detectar, verificar, escuchar, acordar apoyos y hacer seguimiento.</p>
+    <p class="opt"><b>C.</b> Suponer, etiquetar, remitir sin información y archivar.</p>
+    <p class="opt"><b>D.</b> Esperar, retirar la matrícula y luego contactar a la familia.</p>
+    <p class="answer"><b>Respuesta correcta: B.</b> La ruta debe ser progresiva, participativa y orientada a apoyos.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">14</span><span>¿Qué papel cumple la familia en una estrategia de permanencia?</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> Es la única responsable de evitar la deserción.</p>
+    <p class="opt right"><b>B.</b> Participa en el diálogo y los acuerdos, junto con el estudiante y la institución.</p>
+    <p class="opt"><b>C.</b> Debe recibir sanciones por cada ausencia.</p>
+    <p class="opt"><b>D.</b> No debe ser vinculada al proceso.</p>
+    <p class="answer"><b>Respuesta correcta: B.</b> La permanencia es una responsabilidad compartida y requiere participación.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">15</span><span>¿Cuál es un ejemplo de apoyo pedagógico para prevenir el abandono?</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> Negar oportunidades de recuperación.</p>
+    <p class="opt right"><b>B.</b> Ofrecer nivelación y acompañamiento para superar rezagos de aprendizaje.</p>
+    <p class="opt"><b>C.</b> Separar al estudiante del grupo.</p>
+    <p class="opt"><b>D.</b> Reducir su participación sin explicación.</p>
+    <p class="answer"><b>Respuesta correcta: B.</b> La nivelación y el acompañamiento ayudan a responder a dificultades académicas.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">16</span><span>El seguimiento de una ruta de permanencia debe incluir:</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> Solo una conversación inicial.</p>
+    <p class="opt right"><b>B.</b> Responsables, plazos, compromisos e indicadores de avance.</p>
+    <p class="opt"><b>C.</b> Una lista pública de estudiantes señalados.</p>
+    <p class="opt"><b>D.</b> Únicamente sanciones disciplinarias.</p>
+    <p class="answer"><b>Respuesta correcta: B.</b> El seguimiento requiere acuerdos verificables y revisión de avances.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">17</span><span>¿Cómo puede apoyar la tecnología la prevención de la deserción?</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> Reemplazando el criterio docente por una decisión automática.</p>
+    <p class="opt right"><b>B.</b> Facilitando registros, identificación de patrones y seguimiento, con protección de datos.</p>
+    <p class="opt"><b>C.</b> Publicando los datos personales de los estudiantes.</p>
+    <p class="opt"><b>D.</b> Eliminando la necesidad de comunicación con las familias.</p>
+    <p class="answer"><b>Respuesta correcta: B.</b> La tecnología puede apoyar el monitoreo, pero no reemplaza el acompañamiento humano.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">18</span><span>Una institución detecta que varios estudiantes faltan por dificultades de transporte. ¿Qué respuesta es más pertinente?</span></summary>
+  <div class="q-body">
+    <p class="opt right"><b>A.</b> Diseñar apoyos o gestionar articulación territorial para reducir la barrera.</p>
+    <p class="opt"><b>B.</b> Aumentar las tareas como castigo.</p>
+    <p class="opt"><b>C.</b> Considerar que no valoran la educación.</p>
+    <p class="opt"><b>D.</b> Cerrar el caso porque afecta a varias personas.</p>
+    <p class="answer"><b>Respuesta correcta: A.</b> La estrategia debe responder a la barrera concreta y buscar apoyos viables.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">19</span><span>¿Qué indicador podría ayudar a valorar el avance de un plan de acompañamiento?</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> Número de rumores sobre el estudiante.</p>
+    <p class="opt right"><b>B.</b> Cambio en la asistencia y cumplimiento de acuerdos durante un periodo definido.</p>
+    <p class="opt"><b>C.</b> Opiniones no verificadas de otros estudiantes.</p>
+    <p class="opt"><b>D.</b> Cantidad de sanciones aplicadas.</p>
+    <p class="answer"><b>Respuesta correcta: B.</b> Los indicadores deben ser observables y relacionados con el objetivo de permanencia.</p>
+  </div>
+</details>
+<details class="q">
+  <summary><span class="num">20</span><span>¿Cuál afirmación refleja un enfoque de derechos e inclusión?</span></summary>
+  <div class="q-body">
+    <p class="opt"><b>A.</b> Todos los estudiantes deben recibir exactamente la misma respuesta, sin considerar su contexto.</p>
+    <p class="opt right"><b>B.</b> Las barreras deben identificarse y las respuestas ajustarse a las necesidades, con participación y respeto.</p>
+    <p class="opt"><b>C.</b> El estudiante en riesgo debe ser etiquetado para advertir a los demás.</p>
+    <p class="opt"><b>D.</b> La escuela debe actuar solo cuando se formaliza el retiro.</p>
+    <p class="answer"><b>Respuesta correcta: B.</b> El enfoque inclusivo reconoce diferencias y busca remover barreras con respuestas pertinentes.</p>
+  </div>
+</details>
+  </div>
+</section>
+
+<footer class="doc">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <p class="label accent">2DISEOINSTRUCCIONAL</p>
+        <p>Prevención de la deserción escolar y promoción de la permanencia educativa</p>
+        <p>Documento de diseño instruccional para el montaje del curso virtual.</p>
+      </div>
+      <div>
+        <p class="label">Autoría</p>
+        <p>Alejandro Calderón Muñoz<br />Diego Cárdenas<br />Juan Diego Ortega<br />Neider Ortega<br />Juan Esteban Velasco</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span>HTML · GitHub Pages</span>
+      <span>48 horas · 2 temas · 24 h c/u · Virtual · 70 / 100</span>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>
